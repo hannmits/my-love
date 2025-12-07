@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Love Story 💙💛</title>
+    <style>
+      /* ==================== RESET & FONT ==================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #e3f2fd 0%,
+          #fff9c4 50%,
+          #fce4ec 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Floating hearts background */
+      body::before {
+        content: "💙";
+        position: fixed;
+        top: 10%;
+        left: 5%;
+        font-size: 3rem;
+        opacity: 0.1;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      body::after {
+        content: "💛";
+        position: fixed;
+        bottom: 15%;
+        right: 8%;
+        font-size: 2.5rem;
+        opacity: 0.1;
+        animation: float 5s ease-in-out infinite 1s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(10deg);
+        }
+      }
+
+      /* ==================== CONTAINER ==================== */
+      .scrapbook-container {
+        max-width: 800px;
+        width: 100%;
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2),
+          0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+        padding: 30px 25px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Tape decoration */
+      .tape {
+        position: absolute;
+        width: 100px;
+        height: 30px;
+        background: rgba(255, 245, 157, 0.6);
+        border: 1px dashed rgba(0, 0, 0, 0.1);
+      }
+
+      .tape-top-left {
+        top: -5px;
+        left: 40px;
+        transform: rotate(-8deg);
+      }
+
+      .tape-top-right {
+        top: -5px;
+        right: 40px;
+        transform: rotate(8deg);
+      }
+
+      /* Corner decorations */
+      .corner-deco {
+        position: absolute;
+        font-size: 2rem;
+        opacity: 0.15;
+        z-index: 1;
+      }
+
+      .corner-deco.heart-left {
+        top: 20px;
+        left: 20px;
+      }
+
+      .corner-deco.star-right {
+        top: 20px;
+        right: 20px;
+      }
+
+      /* ==================== HEADER ==================== */
+      .header {
+        text-align: center;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .header h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.8rem;
+        background: linear-gradient(135deg, #42a5f5 0%, #ec407a 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 2px 2px 10px rgba(66, 165, 245, 0.3);
+        margin-bottom: 8px;
+        line-height: 1.2;
+      }
+
+      .header .subtitle {
+        font-size: 0.85rem;
+        color: #f06292;
+        font-weight: 400;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      .header .love-quote {
+        font-family: "Caveat", cursive;
+        font-size: 1.1rem;
+        color: #64b5f6;
+        margin-top: 8px;
+        font-style: italic;
+      }
+
+      /* ==================== PAGE CONTENT ==================== */
+      .pages-wrapper {
+        position: relative;
+        min-height: 500px;
+      }
+
+      .page {
+        position: absolute;
+        width: 100%;
+        opacity: 0;
+        transform: rotateY(-90deg) scale(0.8);
+        transform-origin: left center;
+        transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        pointer-events: none;
+        backface-visibility: hidden;
+      }
+
+      .page.active {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+        pointer-events: auto;
+        position: relative;
+      }
+
+      /* Card style untuk setiap halaman */
+      .page-card {
+        background: linear-gradient(
+          135deg,
+          #e1f5fe 0%,
+          #fff9c4 50%,
+          #fce4ec 100%
+        );
+        border-radius: 25px;
+        padding: 25px 20px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        position: relative;
+        overflow: visible;
+      }
+
+      /* Decorative elements */
+      .page-doodle {
+        position: absolute;
+        font-size: 1.8rem;
+        opacity: 0.2;
+        z-index: 1;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      /* Sticky note badge */
+      .sticky-badge {
+        position: absolute;
+        top: -12px;
+        right: 25px;
+        background: linear-gradient(135deg, #fff59d 0%, #ffeb3b 100%);
+        padding: 8px 18px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(255, 235, 59, 0.4);
+        font-family: "Caveat", cursive;
+        font-size: 1rem;
+        color: #f57c00;
+        font-weight: 700;
+        z-index: 10;
+        transform: rotate(2deg);
+      }
+
+      .page-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.2rem;
+        background: linear-gradient(135deg, #1976d2 0%, #e91e63 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 15px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .page-content {
+        font-size: 1rem;
+        color: #37474f;
+        line-height: 1.9;
+        margin-bottom: 20px;
+        text-align: center;
+        font-weight: 300;
+        position: relative;
+        z-index: 2;
+        padding: 0 10px;
+      }
+
+      .page-content em {
+        font-family: "Caveat", cursive;
+        font-size: 1.2rem;
+        color: #ec407a;
+        font-style: normal;
+        font-weight: 700;
+      }
+
+      /* Love quote box */
+      .love-quote-box {
+        background: rgba(255, 255, 255, 0.7);
+        border-left: 4px solid #ec407a;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 10px;
+        font-family: "Caveat", cursive;
+        font-size: 1.3rem;
+        color: #c2185b;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(236, 64, 122, 0.1);
+      }
+
+      /* Photos Grid - RESPONSIVE */
+      .photos-grid {
+        display: grid;
+        gap: 15px;
+        margin: 20px 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* 2 foto layout */
+      .photos-grid.two-photos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* 3 foto layout */
+      .photos-grid.three-photos {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      /* Polaroid frame untuk foto */
+      .photo-frame {
+        background: white;
+        padding: 12px;
+        padding-bottom: 45px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .photo-frame::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(66, 165, 245, 0.1) 0%,
+          rgba(236, 64, 122, 0.1) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .photo-frame:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .photo-frame:hover::before {
+        opacity: 1;
+      }
+
+      .photo-frame:nth-child(1) {
+        transform: rotate(-2deg);
+      }
+
+      .photo-frame:nth-child(2) {
+        transform: rotate(2deg);
+      }
+
+      .photo-frame:nth-child(3) {
+        transform: rotate(-1deg);
+      }
+
+      .photo-frame:hover {
+        transform: rotate(0deg) translateY(-8px) scale(1.05);
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 5px;
+        display: block;
+      }
+
+      .photo-caption {
+        text-align: center;
+        font-family: "Caveat", cursive;
+        font-size: 1rem;
+        color: #424242;
+        margin-top: 12px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Heart decoration on photos */
+      .photo-heart {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font-size: 1.5rem;
+        z-index: 3;
+        opacity: 0;
+        transform: scale(0);
+        transition: all 0.3s ease;
+      }
+
+      .photo-frame:hover .photo-heart {
+        opacity: 1;
+        transform: scale(1) rotate(15deg);
+      }
+
+      /* ==================== NAVIGATION ==================== */
+      .navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 25px;
+        gap: 12px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .nav-btn {
+        background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(66, 165, 245, 0.4);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        font-family: "Poppins", sans-serif;
+        flex: 1;
+        max-width: 150px;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(66, 165, 245, 0.5);
+        background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+      }
+
+      .nav-btn:active {
+        transform: translateY(-2px);
+      }
+
+      .nav-btn:disabled {
+        background: linear-gradient(135deg, #cfd8dc 0%, #b0bec5 100%);
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+
+      .page-indicator {
+        font-size: 0.9rem;
+        color: #78909c;
+        font-weight: 600;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.9) 0%,
+          rgba(255, 249, 196, 0.6) 100%
+        );
+        padding: 10px 20px;
+        border-radius: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.8);
+      }
+
+      /* ==================== RESPONSIVE MOBILE ==================== */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+
+        .scrapbook-container {
+          padding: 20px 15px;
+          border-radius: 20px;
+        }
+
+        .header h1 {
+          font-size: 2rem;
+        }
+
+        .header .subtitle {
+          font-size: 0.7rem;
+          letter-spacing: 2px;
+        }
+
+        .header .love-quote {
+          font-size: 0.95rem;
+        }
+
+        .page-card {
+          padding: 20px 15px;
+        }
+
+        .page-title {
+          font-size: 1.6rem;
+          margin-bottom: 12px;
+        }
+
+        .page-content {
+          font-size: 0.9rem;
+          line-height: 1.7;
+          padding: 0 5px;
+        }
+
+        .love-quote-box {
+          font-size: 1.1rem;
+          padding: 12px 15px;
+          margin: 15px 0;
+        }
+
+        /* RESPONSIVE FOTO - 1 kolom di mobile */
+        .photos-grid.two-photos,
+        .photos-grid.three-photos {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .photo-frame {
+          padding: 10px;
+          padding-bottom: 40px;
+          max-width: 100%;
+        }
+
+        .photo-frame img {
+          height: 200px;
+        }
+
+        .photo-caption {
+          font-size: 0.95rem;
+        }
+
+        .sticky-badge {
+          font-size: 0.85rem;
+          padding: 6px 14px;
+          right: 15px;
+        }
+
+        .nav-btn {
+          padding: 10px 18px;
+          font-size: 0.85rem;
+          max-width: 120px;
+        }
+
+        .page-indicator {
+          font-size: 0.8rem;
+          padding: 8px 15px;
+        }
+
+        .pages-wrapper {
+          min-height: 600px;
+        }
+
+        .tape {
+          width: 70px;
+          height: 25px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header h1 {
+          font-size: 1.7rem;
+        }
+
+        .page-title {
+          font-size: 1.4rem;
+        }
+
+        .page-content {
+          font-size: 0.85rem;
+        }
+
+        .photo-frame img {
+          height: 180px;
+        }
+
+        .nav-btn {
+          padding: 9px 15px;
+          font-size: 0.8rem;
+        }
+      }
+
+      /* Tablet optimization */
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .photos-grid.three-photos {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .photos-grid.three-photos .photo-frame:last-child {
+          grid-column: 1 / -1;
+          max-width: 50%;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <div class="scrapbook-container">
+      <!-- Decorative tapes -->
+      <div class="tape tape-top-left"></div>
+      <div class="tape tape-top-right"></div>
+
+      <!-- Corner decorations -->
+      <div class="corner-deco heart-left">💙</div>
+      <div class="corner-deco star-right">⭐</div>
+
+      <!-- Header -->
+      <div class="header">
+        <h1>First and the end.</h1>
+        <p class="subtitle">Forever & Always</p>
+        <p class="love-quote">"You are my today and all of my tomorrows"</p>
+      </div>
+
+      <!-- Pages Wrapper -->
+      <div class="pages-wrapper">
+        <!-- Page 1: Awal Pertemuan -->
+        <div class="page active" data-page="1">
+          <div class="page-card">
+            <div class="sticky-badge">Chapter 1</div>
+            <div class="page-doodle" style="top: 5px; left: 10px">💕</div>
+            <div class="page-doodle" style="bottom: 10px; right: 15px">✨</div>
+
+            <h2 class="page-title">First we met</h2>
+            <p class="page-content">
+              I never believed in love at first sight, you know? sampai aku
+              bertemu <em>kamu</em>. Senyummu yang tulus membuat dunia terasa
+              berhenti berputar. Di tengah keramaian, mataku hanya tertuju
+              padamu. Seolah alam semesta berkonspirasi mempertemukan kita.
+            </p>
+
+            <div class="love-quote-box">
+              "Kamu adalah species makhluk hidup special yang di ciptakan tuhan"
+            </div>
+
+            <div class="photos-grid two-photos">
+              <div class="photo-frame">
+                <span class="photo-heart">💙</span>
+                <img src="./photo/satu.jpg" alt="First Meeting" />
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💛</span>
+                <img src="./photo/dua.jpg" alt="Our Eyes Met" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 2: Kencan Pertama -->
+        <div class="page" data-page="2">
+          <div class="page-card">
+            <div class="sticky-badge">Chapter 2</div>
+            <div class="page-doodle" style="top: 15px; right: 10px">🌟</div>
+
+            <h2 class="page-title">how beautiful you are</h2>
+            <p class="page-content">
+              Primata mana yang dapat menyangkal, bahwa memfosil dalam senyummu
+              adalah cara yang indah untuk gen ini bertahan hidup, dan semesta
+              pun tau, betapa manisnya milyaran tahun mutasi yang pada akhirnya
+              membawaku 
+              <em>tenggelam bersama senja di dalam matamu.</em>
+            </p>
+
+            <div class="photos-grid three-photos">
+              <div class="photo-frame">
+                <span class="photo-heart">💙</span>
+                <img src="./photo/tiga.jpg" alt="First Date" />
+                <!-- <p class="photo-caption">Momen berharga 💕</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💛</span>
+                <img src="./photo/mpat.jpg" alt="Our Smiles" />
+                <!-- <p class="photo-caption">Tawa kita bersama 😊</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💕</span>
+                <img src="./photo/lima.jpg" alt="Holding Hands" />
+                <!-- <p class="photo-caption">Genggaman pertama 🤝💕</p> -->
+              </div>
+            </div>
+
+            <div class="love-quote-box">
+              "Bersamamu, aku menemukan rumah yang selalu aku cari"
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 3: Petualangan Bersama -->
+        <div class="page" data-page="3">
+          <div class="page-card">
+            <div class="sticky-badge">Chapter 3</div>
+            <div class="page-doodle" style="top: 10px; left: 15px">🌈</div>
+            <div class="page-doodle" style="bottom: 15px; right: 10px">💙</div>
+
+            <h2 class="page-title">Beautiful moment</h2>
+            <p class="page-content">
+              Kau tahu, lebih dari 3,5 juta sel tubuh kita mati dan berganti
+              setiap detiknya, dan bagiku, setiap detik yang ku habiskan
+              bersamamu, adalah cara paling indah untuk merelakan sel sel itu
+              pergi karena setiap sel yang mati, telah menuntaskan takdir
+              tertingginya dalam momen yang manis, dan setiap yang menggantinya,
+              adalah cara semesta mengizinkanku menatapmu sedikit lebih lama.
+              Aku ingin kau tahu, bahwa setiap kali aku di dekatmu, aku mati
+              sedikit, agar bisa hidup kembali <em>di sampingmu.</em>
+            </p>
+
+            <div class="photos-grid two-photos">
+              <div class="photo-frame">
+                <span class="photo-heart">💛</span>
+                <img src="./photo/enam.jpg" alt="Adventure" />
+                <!-- <p class="photo-caption">Menjelajah dunia bersamamu 🌍</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💙</span>
+                <img src="./photo/tujuh.jpg" alt="Sunset Together" />
+                <!-- <p class="photo-caption">Setiap sunset lebih indah 🌅</p> -->
+              </div>
+            </div>
+
+            <div class="love-quote-box">
+              "Bersamamu, bahkan lebih baik dari yang lain"
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 4: Momen Spesial -->
+        <div class="page" data-page="4">
+          <div class="page-card">
+            <div class="sticky-badge">Chapter 4</div>
+            <div class="page-doodle" style="top: 20px; right: 20px">💫</div>
+
+            <h2 class="page-title">Forever</h2>
+            <p class="page-content">
+              Aku ingin kau abadi di antara lembaran puisi dan sisa limbah
+              industri, namun jika nanti nafasku tak cukup panjang untuk
+              membuatmu dikenang lebih lama, hiduplah engkau dalam paru paru
+              generasi penerusku, walau nanti mereka tak lagi ingat namamu,
+              dalam desiran angin mereka akan sadari bahwa leluhurnya seindah
+              dirimu, dan dalam aliran darah mereka disana
+              <em>aku akan merindukanmu.</em>
+            </p>
+
+            <div class="photos-grid three-photos">
+              <div class="photo-frame">
+                <span class="photo-heart">💙</span>
+                <img src="./photo/a.jpg" alt="Happy Moments" />
+                <!-- <p class="photo-caption">Annde's child</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💛</span>
+                <img src="./photo/puluh.jpg" alt="Laughter" />
+                <!-- <p class="photo-caption">Tawamu adalah obat 💊❤️</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💕</span>
+                <img src="./photo/b.jpg" alt="Embrace" />
+                <!-- <p class="photo-caption">Annde's child</p> -->
+              </div>
+            </div>
+
+            <div class="love-quote-box">
+              "You are the reason I smile every day"
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 5: Impian Bersama -->
+        <div class="page" data-page="5">
+          <div class="page-card">
+            <div class="sticky-badge">Chapter 5</div>
+            <div class="page-doodle" style="top: 15px; left: 20px">🌙</div>
+            <div class="page-doodle" style="bottom: 20px; right: 25px">⭐</div>
+
+            <h2 class="page-title">Stay with me</h2>
+            <p class="page-content">
+              Kita pernah tiada dalam waktu yang lama, sejak semesta meledak
+              miliaran tahun lalu, tak ada dedaunan atau sepenggal senja, dan
+              senyumanmu tak lebih hanya gemerlap cahaya dan debu
+              bintang-bintang, namun kini kau bersemi di bumi, berjalan dengan
+              indahnya di bawah sinar mentari, walau nanti kita akan tiada
+              kembali, aku ingin kau tahu, bahwa kau tidak pulang sendiri karena
+              aku akan hancur lebur sebagai saksi, bahwa dalam perjalanan
+              panjang ini,
+              <em>di belulangku kau sempat abadi</em>
+            </p>
+
+            <div class="photos-grid two-photos">
+              <div class="photo-frame">
+                <span class="photo-heart">💛</span>
+                <img src="./photo/sebelas.jpg" alt="Our Dreams" />
+                <!-- <p class="photo-caption">Merajut mimpi bersama 🏡</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💙</span>
+                <img src="./photo/duabelas.jpg" alt="Future Together" />
+                <!-- <p class="photo-caption">Masa depan kita 🌟</p> -->
+              </div>
+            </div>
+
+            <div class="love-quote-box">
+              "With you, I want to grow old and keep falling in love every day"
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 6: Cinta Selamanya -->
+        <div class="page" data-page="6">
+          <div class="page-card">
+            <div class="sticky-badge">Forever</div>
+            <div class="page-doodle" style="top: 10px; left: 10px">💙</div>
+            <div class="page-doodle" style="top: 10px; right: 10px">💛</div>
+            <div
+              class="page-doodle"
+              style="bottom: 10px; left: 50%; transform: translateX(-50%)"
+            >
+              ✨
+            </div>
+
+            <h2 class="page-title">Eternal love</h2>
+            <p class="page-content">
+              Thank you for being the light in my life. Thank you for loving me
+              with all your heart. Thank you for being my home, my best friend,
+              and my true love. I promise to love you today, tomorrow, and every
+              day after that. Until my last breath, you are everything to me.
+              Pasca jatuh hatiku, saat ku saksikan betapa manis semesta mengalir dihujung senyumanmu,
+              aku ingin menanggung cantikmu, hingga memfosil dalam belulangku.
+              Nan jika nanti ada rasa yang bermutasi menjadi pilu,
+              tak masalah bagiku, karna setidaknya dalam sejarah panjang semesta, <em>mencintaimu telah menjadi takdir neurologisku</em>
+            </p>
+
+            <div class="photos-grid three-photos">
+              <div class="photo-frame">
+                <span class="photo-heart">💙</span>
+                <img
+                  src="./photo/tigabelas.jpg"
+                  alt="Forever Love"
+                />
+                <!-- <p class="photo-caption">Selamanya bersamamu ♾️</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💛</span>
+                <img
+                  src="./photo/limabelas.jpg"
+                  alt="Always Together"
+                />
+                <!-- <p class="photo-caption">Kamu & Aku, Selalu 💕</p> -->
+              </div>
+              <div class="photo-frame">
+                <span class="photo-heart">💕</span>
+                <img
+                  src="./photo/mpatbelas.jpg"
+                  alt="Eternal Love"
+                />
+                <!-- <p class="photo-caption">Cinta yang abadi 💖</p> -->
+              </div>
+            </div>
+
+            <div class="love-quote-box">
+              "Aku senantiasa menyayangimu anndeee, sampai kapanpun aku sayang kamu."
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="navigation">
+        <button class="nav-btn" id="prevBtn" disabled>← Sebelumnya</button>
+        <div class="page-indicator">
+          <span id="currentPage">1</span> / <span id="totalPages">6</span>
+        </div>
+        <button class="nav-btn" id="nextBtn">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <script>
+      // ==================== VARIABEL GLOBAL ====================
+      let currentPage = 1;
+      const totalPages = 6;
+
+      // Ambil elemen DOM
+      const pages = document.querySelectorAll(".page");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const currentPageSpan = document.getElementById("currentPage");
+      const totalPagesSpan = document.getElementById("totalPages");
+
+      // ==================== FUNGSI NAVIGASI ====================
+      function showPage(pageNumber) {
+        // Validasi nomor halaman
+        if (pageNumber < 1 || pageNumber > totalPages) return;
+
+        // Sembunyikan semua halaman dengan animasi
+        pages.forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        // Tampilkan halaman yang dipilih dengan delay untuk animasi smooth
+        setTimeout(() => {
+          const targetPage = document.querySelector(
+            `.page[data-page="${pageNumber}"]`
+          );
+          if (targetPage) {
+            targetPage.classList.add("active");
+
+            // Scroll ke atas halaman (penting untuk mobile)
+            targetPage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }, 100);
+
+        // Update nomor halaman
+        currentPage = pageNumber;
+        currentPageSpan.textContent = currentPage;
+
+        // Update status tombol
+        updateButtons();
+      }
+
+      function updateButtons() {
+        // Disable tombol Previous di halaman pertama
+        prevBtn.disabled = currentPage === 1;
+
+        // Disable tombol Next di halaman terakhir
+        nextBtn.disabled = currentPage === totalPages;
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      prevBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          showPage(currentPage - 1);
+          // Haptic feedback untuk mobile (jika didukung)
+          if (navigator.vibrate) {
+            navigator.vibrate(50);
+          }
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentPage < totalPages) {
+          showPage(currentPage + 1);
+          // Haptic feedback untuk mobile (jika didukung)
+          if (navigator.vibrate) {
+            navigator.vibrate(50);
+          }
+        }
+      });
+
+      // Support keyboard navigation (untuk desktop)
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" && !prevBtn.disabled) {
+          prevBtn.click();
+        } else if (e.key === "ArrowRight" && !nextBtn.disabled) {
+          nextBtn.click();
+        }
+      });
+
+      // Support swipe gesture untuk mobile
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      const container = document.querySelector(".pages-wrapper");
+
+      container.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+
+      container.addEventListener(
+        "touchend",
+        (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          handleSwipe();
+        },
+        { passive: true }
+      );
+
+      function handleSwipe() {
+        const swipeThreshold = 50; // Minimum distance untuk swipe
+
+        if (touchStartX - touchEndX > swipeThreshold) {
+          // Swipe left - next page
+          if (!nextBtn.disabled) {
+            nextBtn.click();
+          }
+        }
+
+        if (touchEndX - touchStartX > swipeThreshold) {
+          // Swipe right - previous page
+          if (!prevBtn.disabled) {
+            prevBtn.click();
+          }
+        }
+      }
+
+      // ==================== INISIALISASI ====================
+      // Set total halaman
+      totalPagesSpan.textContent = totalPages;
+
+      // Tampilkan halaman pertama
+      showPage(1);
+
+      // ==================== ANIMASI TAMBAHAN ====================
+      // Efek parallax ringan untuk doodles (hanya untuk desktop)
+      if (window.innerWidth > 768) {
+        document.addEventListener("mousemove", (e) => {
+          const doodles = document.querySelectorAll(".page-doodle");
+          const x = e.clientX / window.innerWidth;
+          const y = e.clientY / window.innerHeight;
+
+          doodles.forEach((doodle) => {
+            const speed = 15;
+            const xMove = (x - 0.5) * speed;
+            const yMove = (y - 0.5) * speed;
+            doodle.style.transform = `translate(${xMove}px, ${yMove}px)`;
+          });
+        });
+      }
+
+      // Animasi fade-in saat halaman dimuat
+      window.addEventListener("load", () => {
+        const container = document.querySelector(".scrapbook-container");
+        container.style.opacity = "0";
+        container.style.transform = "scale(0.9)";
+
+        setTimeout(() => {
+          container.style.transition =
+            "all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+          container.style.opacity = "1";
+          container.style.transform = "scale(1)";
+        }, 100);
+      });
+
+      // Prevent zoom on double tap (iOS Safari)
+      let lastTouchEnd = 0;
+      document.addEventListener(
+        "touchend",
+        (e) => {
+          const now = Date.now();
+          if (now - lastTouchEnd <= 300) {
+            e.preventDefault();
+          }
+          lastTouchEnd = now;
+        },
+        false
+      );
+
+      // Add loading animation untuk gambar
+      const images = document.querySelectorAll(".photo-frame img");
+      images.forEach((img) => {
+        img.addEventListener("load", function () {
+          this.style.opacity = "0";
+          setTimeout(() => {
+            this.style.transition = "opacity 0.5s ease";
+            this.style.opacity = "1";
+          }, 50);
+        });
+      });
+    </script>
+  </body>
+</html>
